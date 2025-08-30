@@ -7,6 +7,7 @@ namespace DiaryApp.Models
         public int ID { get; set; }
 
         [Required]
+        [StringLength(100, MinimumLength = 3, ErrorMessage = "The title should be 3 to 100 in length.")]
         public string Title { get; set; } = string.Empty;
 
         [Required]
