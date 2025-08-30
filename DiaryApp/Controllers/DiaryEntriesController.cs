@@ -39,5 +39,63 @@ namespace DiaryApp.Controllers
             }
             return View(entry);
         }
+
+        public IActionResult Edit(int? id)
+        {
+            if(id == null || id == 0)
+            {
+                return NotFound();
+            }
+
+            DiaryEntry? entry = _dbContext.DiaryEntries.Find(id);
+
+            if(entry == null)
+            {
+                return NotFound();
+            }
+
+            return View(entry);
+        }
+
+        [HttpPost]
+        public IActionResult Edit(DiaryEntry entry)
+        {
+            if (entry == null || entry.Title.Length < 3)
+            {
+                ModelState.AddModelError("Title", "Title length is too short, it should have minimum length of 3.");
+            }
+            else if (ModelState.IsValid)
+            {
+                _dbContext.DiaryEntries.Update(entry);
+                _dbContext.SaveChanges();
+                return RedirectToAction("Index");
+            }
+            return View(entry);
+        }
+
+        public IActionResult Delete(int? id)
+        {
+            if (id == null || id == 0)
+            {
+                return NotFound();
+            }
+
+            DiaryEntry? entry = _dbContext.DiaryEntries.Find(id);
+
+            if (entry == null)
+            {
+                return NotFound();
+            }
+
+            return View(entry);
+        }
+
+        [HttpPost]
+        public IActionResult Delete(DiaryEntry entry)
+        {
+             _dbContext.DiaryEntries.Remove(entry);
+              _dbContext.SaveChanges();
+              return RedirectToAction("Index");
+        }
     }
 }
